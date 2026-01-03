@@ -11,7 +11,7 @@ import HelloWorld from './components/HelloWorld.vue'
       <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
     </a>
   </div>
-  <HelloWorld msg="stony start Vite + Vue, come on!!" />
+  <HelloWorld msg="stony start Vite + Vue, test, come on!!" />
 </template>
 
 <style scoped>
