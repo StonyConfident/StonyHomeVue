@@ -1,30 +1,38 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
+import { ref, watch } from 'vue'
+import Navbar from './components/Navbar.vue'
+import Home from './views/Home.vue';
+import Tools from './views/Tools.vue';
+import Waiting from './views/Waiting.vue';
+
+const navbarRef = ref(null)
+const currentPath = ref('/')
+watch(
+  ()=>navbarRef.value?.navPath,
+  (newPath)=> {
+    currentPath.value = newPath
+  }
+)
 </script>
 
+
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
+  <Navbar ref="navbarRef"/>
+  <div class="content">
+    <Home v-if="currentPath === '/'"/>
+    <Tools v-if="currentPath === '/tools'"/>
+    <Waiting v-if="currentPath === '/waiting'"/>
   </div>
-  <HelloWorld msg="stony start Vite + Vue, test, come on!!" />
 </template>
 
+
 <style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
+.content {
+  margin-top: 20px;
 }
 </style>
