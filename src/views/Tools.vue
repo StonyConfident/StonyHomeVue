@@ -8,7 +8,10 @@
 
 <style scoped>
     .tools {
-        padding:40px;
-        text-align: center;
+        /* display: flex; */
+        width: 100vw;
+        height: 100vh;
+        /* padding:40px; */
+        /* text-align: center; */
     }
 </style>

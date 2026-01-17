@@ -6,7 +6,7 @@
         :class="{active: navPath === item.path}"
     >
         {{ item.name }}
-    </button>
+    </button> 
     </nav>
 </template>
 
@@ -31,7 +31,8 @@ defineExpose({navPath})
         width: 100%;
         /* gap: 20px; */
         padding: 20px;
-        background-color: #5f5f5f;
+        background: url(../assets/navbar_background.png) no-repeat;
+        background-size: 100% 100%;
     }
     button{
         border:none;
